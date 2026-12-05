@@ -2,7 +2,7 @@
 name: 1v2
 description: "Build and face 2 fresh sub-agents: a verifier and a breaker."
 disable-model-invocation: true
-icon: swords
+icon: shield
 color: yellow
 ---
 
@@ -14,16 +14,14 @@ Build the change, then put it up against 2 fresh sub-agents attacking from diffe
 
 ## Config
 
-!`cat ~/.skills.yaml .skills.yaml 2>/dev/null || true`
-
-- If both files print above, `.skills.yaml` (project) wins per key.
+- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
 - **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
 
 ## What to do
 
 1. **Build** — Implement the task in the main thread (skip if already built).
 2. **Spawn 2 sub-agents in parallel** — Both fresh:
-   - **Verifier (`/verify`):** Exercise the real flow with `httpie` (backend) and **Chrome DevTools MCP** (UI) to confirm requirements pass.
+   - **Verifier:** Exercise the real flow with `httpie` (backend) and **Chrome DevTools MCP** (UI) to confirm requirements pass.
    - **Breaker:** Try to break the logic—hunt for edge cases, bad inputs, error states, race conditions, and broken assumptions (use code + `httpie` only).
 3. **Consolidate** — Merge both reports, drop duplicates, and output a single numbered list of findings ranked by severity (`high` / `med` / `low`).
 

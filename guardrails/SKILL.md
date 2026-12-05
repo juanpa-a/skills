@@ -2,8 +2,8 @@
 name: guardrails
 description: Map an agent loop and design deterministic pre/post guardrails and hooks.
 disable-model-invocation: true
-icon: shield-check
-color: violet
+icon: shield
+color: purple
 ---
 
 # guardrails

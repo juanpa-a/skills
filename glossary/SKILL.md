@@ -3,7 +3,7 @@ name: glossary
 description: Lock down domain terms, synonyms, hierarchies, and relationships before modeling.
 disable-model-invocation: true
 icon: book-open
-color: teal
+color: cyan
 ---
 
 # glossary

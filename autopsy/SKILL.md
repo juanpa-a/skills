@@ -2,8 +2,8 @@
 name: autopsy
 description: Freeze edits, trace the real root cause, and stop patching symptoms.
 disable-model-invocation: true
-icon: activity
-color: rose
+icon: bug
+color: magenta
 ---
 
 # autopsy

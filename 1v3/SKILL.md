@@ -2,7 +2,7 @@
 name: 1v3
 description: "Build and face 3 fresh sub-agents: a verifier, a breaker, and a Tidy reviewer."
 disable-model-invocation: true
-icon: swords
+icon: shield
 color: red
 ---
 
@@ -14,18 +14,16 @@ Build the change, then put it up against 3 fresh sub-agents covering runtime, fa
 
 ## Config
 
-!`cat ~/.skills.yaml .skills.yaml 2>/dev/null || true`
-
-- If both files print above, `.skills.yaml` (project) wins per key.
+- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
 - **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
 
 ## What to do
 
 1. **Build** — Implement the task in the main thread (skip if already built).
 2. **Spawn 3 sub-agents in parallel** — All fresh:
-   - **Verifier (`/verify`):** Exercise the real flow with `httpie` (backend) and **Chrome DevTools MCP** (UI) to confirm requirements pass.
+   - **Verifier:** Exercise the real flow with `httpie` (backend) and **Chrome DevTools MCP** (UI) to confirm requirements pass.
    - **Breaker:** Try to break the logic—hunt for edge cases, bad inputs, auth/security gaps, race conditions, and broken contracts (use code + `httpie` only).
-   - **Reviewer (lens: Tidy, via `/tidy`):** Audit the diff for code quality—naming, flow, clarity, minimal diff, clean boundaries, and zero over-engineering.
+   - **Reviewer (lens: Tidy, using the `tidy` skill):** Audit the diff for code quality—naming, flow, clarity, minimal diff, clean boundaries, and zero over-engineering.
 3. **Consolidate** — Merge all 3 reports, drop duplicates, and output a single numbered list of findings ranked by severity (`high` / `med` / `low`).
 
 ## Rules

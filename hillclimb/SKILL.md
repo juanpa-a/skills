@@ -2,8 +2,8 @@
 name: hillclimb
 description: "Iteratively optimize a metric: measure, tweak, keep wins, revert regressions."
 disable-model-invocation: true
-icon: trending-up
-color: emerald
+icon: terminal
+color: green
 ---
 
 # hillclimb
@@ -14,9 +14,7 @@ Optimize one measurable metric step by step. Keep only what wins.
 
 ## Config
 
-!`cat ~/.skills.yaml .skills.yaml 2>/dev/null || true`
-
-- If both files print above, `.skills.yaml` (project) wins per key.
+- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
 - **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
 
 ## What to do

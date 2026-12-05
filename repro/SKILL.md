@@ -3,7 +3,7 @@ name: repro
 description: Stop guessing fixes and build a minimal failing reproduction first.
 disable-model-invocation: true
 icon: bug
-color: amber
+color: orange
 ---
 
 # repro

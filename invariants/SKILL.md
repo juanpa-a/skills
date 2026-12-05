@@ -2,8 +2,8 @@
 name: invariants
 description: Audit code or tools for valid payloads that still violate domain rules.
 disable-model-invocation: true
-icon: lock
-color: amber
+icon: shield
+color: yellow
 ---
 
 # invariants

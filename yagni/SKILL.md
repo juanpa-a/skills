@@ -2,8 +2,8 @@
 name: yagni
 description: Audit a plan or diff to cut speculative abstractions and unnecessary scope.
 disable-model-invocation: true
-icon: scissors
-color: pink
+icon: code
+color: magenta
 ---
 
 # yagni

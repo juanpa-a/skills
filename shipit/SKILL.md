@@ -1,16 +1,16 @@
 ---
-name: ship
+name: shipit
 description: Check PR size, split into atomic commits, and draft a scannable PR description.
 disable-model-invocation: true
-icon: send
-color: indigo
+icon: rocket
+color: blue
 ---
 
-# ship
+# shipit
 
 Package the work cleanly so it's effortless to review.
 
-**Input:** Everything after `/ship` is extra context, ticket link, or target branch. If empty, inspect the current branch diff.
+**Input:** Everything after `/shipit` is extra context, ticket link, or target branch. If empty, inspect the current branch diff.
 
 ## What to do
 

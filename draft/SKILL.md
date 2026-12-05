@@ -2,8 +2,8 @@
 name: draft
 description: Draft a short, casual, all-lowercase message ready to copy-paste.
 disable-model-invocation: true
-icon: message-square
-color: sky
+icon: book-open
+color: cyan
 ---
 
 # draft

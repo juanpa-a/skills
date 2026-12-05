@@ -14,9 +14,7 @@ Split the work only if the pieces don't depend on each other.
 
 ## Config
 
-!`cat ~/.skills.yaml .skills.yaml 2>/dev/null || true`
-
-- If both files print above, `.skills.yaml` (project) wins per key.
+- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
 - **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
 
 ## What to do

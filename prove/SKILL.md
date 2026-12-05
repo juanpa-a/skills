@@ -1,22 +1,20 @@
 ---
-name: verify
+name: prove
 description: Spin up a fresh sub-agent to independently test and verify the work.
 disable-model-invocation: true
-icon: check-circle
+icon: shield
 color: green
 ---
 
-# verify
+# prove
 
 Stop trusting your own context. Have a fresh sub-agent test and check the work.
 
-**Input:** Everything after `/verify` is what to check. If empty, verify the changes from your last task.
+**Input:** Everything after `/prove` is what to check. If empty, verify the changes from your last task.
 
 ## Config
 
-!`cat ~/.skills.yaml .skills.yaml 2>/dev/null || true`
-
-- If both files print above, `.skills.yaml` (project) wins per key.
+- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
 - **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
 
 ## What to do
