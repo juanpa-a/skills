@@ -10,7 +10,7 @@ color: yellow
 
 Stop. That was way too much information at once.
 
-**Focus:** Everything after `/wtf` is the specific part I want simplified. If empty, simplify your entire last response.
+**Input:** Everything after `/wtf` is the specific part I want simplified. If empty, simplify your entire last response.
 
 ## What to do
 

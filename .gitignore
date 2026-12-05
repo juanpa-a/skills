@@ -1,0 +1,11 @@
+# Personal config (template lives in skills.example.yaml)
+.skills.yaml
+
+# Claude Code local state
+.claude/
+
+# Feature wikis and their evidence
+.wiki/
+
+# macOS
+.DS_Store

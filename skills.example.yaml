@@ -1,0 +1,20 @@
+# Config for these skills. Copy to one or both of:
+#   ~/.skills.yaml   -> applies to every project
+#   .skills.yaml     -> applies to this project; wins per key
+#
+# models: ordered list. The Nth sub-agent a skill spawns gets the Nth model.
+#   1 sub-agent  -> first model
+#   2 sub-agents -> first and second
+#   More sub-agents than models -> wraps around to the first.
+#   A single entry means every sub-agent uses it.
+models:
+  - opus
+  - sonnet
+  - haiku
+
+# paths: where the skills keep their files. Each value is a local path
+# (relative to the project root, or absolute) or a URL such as a Notion page.
+paths:
+  wiki: .wiki
+  # evidence: defaults to <wiki>/<feature>/evidence. Set it to keep evidence elsewhere.
+  # evidence: https://www.notion.so/your-workspace/Evidence-123abc
