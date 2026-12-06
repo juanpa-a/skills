@@ -14,10 +14,10 @@ Load the shared brain for a large feature so we don't lose context across sessio
 
 ## Config
 
-- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
-- **Wiki root:** `paths.wiki` (default `.wiki/`), one feature wiki per subfolder or sub-page. Wherever this skill says `.wiki/`, use the wiki root.
-- **Evidence:** `paths.evidence` if set; otherwise `evidence/` inside the feature wiki.
-- **If a path is a URL** (e.g. a Notion page), keep the same structure as sub-pages through the matching connector. If no connector can reach it, stop and tell me.
+- Read `~/.skills.yaml` and `.skills.yaml` first. Project file wins per key.
+- **Wiki root:** `paths.wiki` (default `.wiki/`). Use it wherever this skill says `.wiki/`.
+- **Evidence:** `<paths.evidence>/<feature>/` if set, else `evidence/` in the feature wiki. Local only.
+- URL wiki root (e.g. Notion): same structure as sub-pages. No connector: stop and tell me.
 
 ## What to do
 
@@ -60,5 +60,5 @@ What counts as evidence:
 - Never edit an evidence report. If it goes stale, add a new one and update the fact that links to it.
 - Keep wiki pages distilled and scannable—never dump raw chat transcripts.
 - Update or replace stale facts instead of piling up contradictions.
-- Link related pages with relative markdown links and keep `index.md` in sync.
+- Link related pages and keep `index.md` in sync.
 - Do not start coding after onboarding until I give the go-ahead on the next step.

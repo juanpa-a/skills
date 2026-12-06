@@ -50,7 +50,7 @@ The skills that review, plan, or orchestrate stop at a gate and wait for you bef
 | `/wiki` | Loads or scaffolds a feature wiki: plan, tasks, facts, evidence, gaps, decisions, log. |
 | `/dump` | Saves what the session just learned into the active feature wiki. |
 
-A fact needs evidence. Evidence is real captured output (a command result, a test run, an HTTP response), never the agent's summary. A claim without evidence goes to `gaps.md`.
+A fact needs evidence. Evidence is real captured output (a command result, a test run, an HTTP response), never the agent's summary. A claim without evidence goes to `gaps.md`. When a feature wiki is active, verifiers and breakers save their raw output to its evidence directory and return file paths, not summaries.
 
 ### Everyday
 
@@ -85,7 +85,7 @@ Optional. Copy [skills.example.yaml](skills.example.yaml) to either location:
 | File | Applies to |
 |---|---|
 | `~/.skills.yaml` | Every project. |
-| `.skills.yaml` (project root) | That project. Wins on a shared key. |
+| `.skills.yaml` (project root) | That project. Wins per leaf key (`paths.wiki` alone, not all of `paths`). |
 
 ```yaml
 models:
@@ -95,7 +95,7 @@ models:
 
 paths:
   wiki: .wiki
-  # evidence: https://www.notion.so/your-workspace/Evidence-123abc
+  # evidence: ~/evidence
 ```
 
 ### `models`
@@ -107,13 +107,15 @@ An ordered list. The Nth sub-agent a skill spawns gets the Nth model.
 - When a skill spawns more sub-agents than there are models, it wraps around to the first.
 - Without `models`, sub-agents use the session's model.
 
-In Claude Code a sub-agent's model must be one of the aliases `opus`, `sonnet`, `haiku`, or `fable`. Full model IDs and models from other providers are not accepted there.
+In Claude Code a sub-agent's model must be one of the aliases `opus`, `sonnet`, `haiku`, or `fable`. Full model IDs and models from other providers are not accepted there. In Cursor, use the model names its sub-agents accept. A rejected name falls back to the session model with a warning.
+
+`/tryhard` chains other skills, and the model order restarts in each one.
 
 ### `paths`
 
 - `wiki` is where feature wikis live. Default: `.wiki/`.
-- `evidence` is optional. By default evidence lives inside each feature wiki.
-- A value can be a local path or a URL, such as a Notion page. With a URL, `/wiki` and `/dump` keep the same structure as sub-pages through the matching connector, and stop if no connector can reach it.
+- `evidence` is optional. By default evidence lives inside each feature wiki. When set, each feature gets its own subfolder. It must be a local path, so reports stay immutable.
+- `wiki` can be a local path or a URL, such as a Notion page. With a URL, `/wiki` and `/dump` keep the same structure as sub-pages through the matching connector, and stop if no connector can reach it.
 
 If you keep wikis in the repo you are working on and don't want them in your PRs, add `.wiki/` to `.git/info/exclude`.
 
@@ -125,7 +127,7 @@ If you keep wikis in the repo you are working on and don't want them in your PRs
 
 ## Vocabulary
 
-Every skill uses the terms in [GLOSSARY.md](GLOSSARY.md): what a verifier, reviewer, breaker, builder, lane, attempt, finding, fact, and gate are, and which synonyms are banned. Read it before writing or editing a skill.
+Every skill uses the terms in [GLOSSARY.md](GLOSSARY.md): what a verifier, reviewer, breaker, builder, lane, attempt, finding, fact, and gate are, and which synonyms are banned. Read it before writing or editing a skill. It is for authors: skills do not load it at runtime.
 
 ## Compatibility notes
 

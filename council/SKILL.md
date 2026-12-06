@@ -14,12 +14,13 @@ Get multiple perspectives before locking in a design.
 
 ## Config
 
-- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
-- **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
+- Read `~/.skills.yaml` and `.skills.yaml` first. Project file wins per key.
+- **Models:** Nth sub-agent gets the Nth `models` entry. Wrap around if short.
+- Bad config or model name: tell me and use the session model.
 
 ## What to do
 
-1. **Propose independently** — Ask 3 fresh sub-agents, one per model in `models` (ideally different families), for a solution from scratch. If only one model is configured, spawn 3 fresh sub-agents with opposing approaches: **minimal change**, **clean architecture**, and **unconventional alternative**.
+1. **Propose independently** — Ask 3 fresh sub-agents (ideally different model families) for a solution from scratch. With fewer than 3 models, give them opposing approaches: **minimal change**, **clean architecture**, and **unconventional alternative**.
 2. **Blind vote** — Strip names, label proposals A/B/C, and have them critique and rank each other's ideas.
 3. **Synthesize** — Present the winning design (or strongest hybrid), plus the main disagreements and the key trade-off I need to decide.
 

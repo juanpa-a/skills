@@ -14,8 +14,9 @@ Build the change, then put it up against 3 fresh sub-agents covering runtime, fa
 
 ## Config
 
-- Before anything else, read `~/.skills.yaml` and `.skills.yaml` (project root) if they exist. On a shared key, `.skills.yaml` wins.
-- **Models:** The Nth sub-agent this skill spawns gets the Nth entry of `models`, in the order the steps below list them. More sub-agents than models: wrap around to the first. No `models`: do not pass a model.
+- Read `~/.skills.yaml` and `.skills.yaml` first. Project file wins per key.
+- **Models:** Nth sub-agent gets the Nth `models` entry. Wrap around if short.
+- Bad config or model name: tell me and use the session model.
 
 ## What to do
 
@@ -31,5 +32,6 @@ Build the change, then put it up against 3 fresh sub-agents covering runtime, fa
 - Pass my original request verbatim to all 3 sub-agents.
 - Only the **verifier** touches Chrome DevTools MCP—no browser collisions.
 - Keep each sub-agent strictly within its role.
+- Feature wiki active: save raw output to its evidence directory and return the paths.
 - Report only concrete findings with `file:line` or endpoint/view references and a suggested fix.
 - Do not fix findings until I pick which numbers to address.
